@@ -15,15 +15,15 @@ import (
 //go:embed site/index.html
 var page string
 
-//go:embed site/visitor.ttf site/OFL.txt
+//go:embed site/fonts
 var fontFiles embed.FS
 
 func main() {
 	view := template.Must(template.New("landing").Parse(page))
 	mux := http.NewServeMux()
-	mux.Handle("GET /visitor.ttf", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFileFS(w, r, fontFiles, "site/visitor.ttf")
-	}))
+	mux.HandleFunc("GET /fonts/{file}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFileFS(w, r, fontFiles, "site/fonts/"+r.PathValue("file"))
+	})
 	render := func(w http.ResponseWriter, name string) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")

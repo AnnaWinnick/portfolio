@@ -1,7 +1,7 @@
 package main
 
 import (
-	_ "embed"
+	"embed"
 	"html/template"
 	"log"
 	"net/http"
@@ -15,14 +15,20 @@ import (
 //go:embed site/index.html
 var page string
 
+//go:embed site/visitor.ttf site/OFL.txt
+var fontFiles embed.FS
+
 func main() {
 	view := template.Must(template.New("landing").Parse(page))
 	mux := http.NewServeMux()
+	mux.Handle("GET /visitor.ttf", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFileFS(w, r, fontFiles, "site/visitor.ttf")
+	}))
 	render := func(w http.ResponseWriter, name string) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("Referrer-Policy", "no-referrer")
-		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
 		if err := view.Execute(w, struct{ Name string }{name}); err != nil {
 			log.Print(err)
 		}

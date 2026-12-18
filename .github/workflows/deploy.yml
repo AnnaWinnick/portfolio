@@ -37,11 +37,6 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/annawinnick/portfolio:latest
-          build-args: |
-            DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder
-            NEXTAUTH_URL=https://annawinnick.com
-            NEXTAUTH_SECRET=build-time-placeholder
-            GOODREADS_USER_ID=184203247
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -57,9 +52,9 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           command_timeout: 30m
           script: |
+            set -eu
             # Clone if not exists, otherwise pull
             if [ ! -d "/opt/portfolio/.git" ]; then
-              rm -rf /opt/portfolio
               git clone https://github.com/AnnaWinnick/portfolio.git /opt/portfolio
             fi
 
@@ -69,19 +64,6 @@ jobs:
             # Create/update .env with secrets from GitHub
             cat > .env << 'ENVEOF'
             ACME_EMAIL=${{ secrets.ACME_EMAIL }}
-            DB_PASSWORD=${{ secrets.DB_PASSWORD }}
-            NEXTAUTH_URL=https://annawinnick.com
-            NEXTAUTH_SECRET=${{ secrets.NEXTAUTH_SECRET }}
-            GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}
-            GOOGLE_CLIENT_SECRET=${{ secrets.GOOGLE_CLIENT_SECRET }}
-            ADMIN_EMAIL=${{ secrets.ADMIN_EMAIL }}
-            GOODREADS_USER_ID=184203247
-            SPOTIFY_CLIENT_ID=${{ secrets.SPOTIFY_CLIENT_ID }}
-            SPOTIFY_CLIENT_SECRET=${{ secrets.SPOTIFY_CLIENT_SECRET }}
-            SPOTIFY_REFRESH_TOKEN=${{ secrets.SPOTIFY_REFRESH_TOKEN }}
-            TWILIO_AUTH_TOKEN=${{ secrets.TWILIO_AUTH_TOKEN }}
-            ADMIN_PHONE=${{ secrets.ADMIN_PHONE }}
-            TWILIO_PHONE=${{ secrets.TWILIO_PHONE }}
             ENVEOF
 
             # Secure the env file
@@ -90,9 +72,3 @@ jobs:
             # Pull pre-built image and deploy (no build needed on droplet)
             docker compose pull
             docker compose up -d --remove-orphans
-
-            # Run database migrations
-            docker compose exec -T portfolio npx prisma db push || true
-
-            # Cleanup old images
-            docker image prune -f

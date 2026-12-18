@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anna Winnick</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100svh; display: grid; align-items: center; color: #322937; background: radial-gradient(ellipse at 90% 25%, #ffe2ec, transparent 55%), radial-gradient(ellipse at 20% 90%, #eae4ff, transparent 60%), #fbf8f3; font-family: system-ui, sans-serif }
+    main { width: min(72rem, 100%); padding: clamp(2rem, 8vw, 8rem); margin: auto }
+    h1 { margin: 0; font: normal clamp(2.4rem, 7vw, 6rem)/1.14 ui-monospace, monospace; letter-spacing: -.065em; overflow-wrap: anywhere }
+    strong { display: block; color: #693968 }
+    input { width: 3.4em; max-width: 60vw; padding: 0; border: 0; border-bottom: 2px solid; border-radius: 0; font: inherit; letter-spacing: inherit; color: #924864; background: transparent }
+    input::placeholder { color: #924864; opacity: 1 }
+    button, a { cursor: pointer; color: #663052; font: 600 1rem/1.4 system-ui, sans-serif }
+    button { padding: .65rem 0; margin-top: .75rem; border: none; background: none; text-decoration: underline; text-underline-offset: .25em }
+    p { margin: 2.25rem 0 0; font-size: 1.15rem; line-height: 2.5 }
+    a { display: inline-block; padding: .45em .9em; border: 1px solid #aa809b; border-radius: 2em; text-decoration: none }
+    a:hover, button:hover { color: #952650 }
+    :focus-visible { outline: 3px solid #684995; outline-offset: 4px }
+  </style>
+</head>
+<body>
+  <main>
+    <form action="/visitor" method="post">
+      <h1>Hi {{if .Name}}{{.Name}}{{else}}<input name="name" aria-label="Your name" placeholder="you" autocomplete="given-name" maxlength="100" required>{{end}}, I’m <strong>Anna Winnick</strong></h1>
+      {{if not .Name}}<button type="submit">tell me you’re here <span aria-hidden="true">→</span></button>{{end}}
+    </form>
+    <p>Site coming soon, but you can still <a href="mailto:annawinnick2@gmail.com">Get in touch <span aria-hidden="true">💌</span></a></p>
+  </main>
+</body>
+</html>

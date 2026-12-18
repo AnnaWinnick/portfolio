@@ -20,35 +20,9 @@ services:
       - letsencrypt:/letsencrypt
     restart: unless-stopped
 
-  db:
-    image: postgres:16.16-alpine
-    environment:
-      - POSTGRES_USER=portfolio
-      - POSTGRES_PASSWORD=${DB_PASSWORD}
-      - POSTGRES_DB=portfolio
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    restart: unless-stopped
-
   portfolio:
     image: ghcr.io/annawinnick/portfolio:latest
-    environment:
-      - DATABASE_URL=postgresql://portfolio:${DB_PASSWORD}@db:5432/portfolio
-      - NEXTAUTH_URL=${NEXTAUTH_URL}
-      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
-      - AUTH_TRUST_HOST=true
-      - GOODREADS_USER_ID=${GOODREADS_USER_ID}
-      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
-      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
-      - ADMIN_EMAIL=${ADMIN_EMAIL}
-      - SPOTIFY_CLIENT_ID=${SPOTIFY_CLIENT_ID}
-      - SPOTIFY_CLIENT_SECRET=${SPOTIFY_CLIENT_SECRET}
-      - SPOTIFY_REFRESH_TOKEN=${SPOTIFY_REFRESH_TOKEN}
-      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
-      - ADMIN_PHONE=${ADMIN_PHONE}
-      - TWILIO_PHONE=${TWILIO_PHONE}
-    depends_on:
-      - db
+    read_only: true
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.portfolio.rule=Host(`annawinnick.com`) || Host(`www.annawinnick.com`)"
@@ -59,4 +33,3 @@ services:
 
 volumes:
   letsencrypt:
-  postgres_data:

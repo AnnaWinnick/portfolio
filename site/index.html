@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anna Winnick</title>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap }
+    @font-face { font-family: Inter; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
+    :root { --ink: #1a1a1a; --muted: #666; --pink: #d27b98; --sage: #7a9e9f; --mono: "JetBrains Mono", monospace }
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100svh; color: var(--ink); font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(ellipse at 17% 34%, #efd7df 0%, transparent 52%),
+                  radial-gradient(ellipse at 84% 48%, #eee2da 0%, transparent 22%),
+                  radial-gradient(ellipse at 79% 76%, #d6dfdf 0%, transparent 44%),
+                  linear-gradient(100deg, #faf8f5 57%, #f0eff7) }
+    main { width: min(100%, 1400px); min-height: 80svh; margin: auto; padding: 4rem 4vw; display: flex; flex-direction: column; justify-content: center }
+    h1 { margin: 0; font: 600 clamp(2.5rem, 6vw, 4rem)/1.2 var(--mono); letter-spacing: -.025em; overflow-wrap: anywhere }
+    strong { color: var(--sage); font-weight: 700 }
+    .visitor { display: inline-flex; vertical-align: baseline; flex-direction: column; align-items: start; width: 12rem }
+    input { min-width: 0; width: 100%; padding: 0; background: transparent; border: 0; border-bottom: 2px solid #d27b9880; border-radius: 0; font: inherit; letter-spacing: inherit }
+    input, .signed-name { color: var(--pink) }
+    input::placeholder { color: var(--muted); opacity: .5 }
+    button { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; cursor: pointer; padding: 0; border: 0; background: none; color: var(--muted); font: 600 .875rem/1.25rem var(--mono); letter-spacing: -.055em }
+    button svg { width: 1rem; height: 1rem }
+    form:invalid button { opacity: .5 }
+    button:hover { color: var(--pink) }
+    p { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: 2rem 0 0; color: var(--muted); font-size: 1.25rem; line-height: 1.5 }
+    a { display: inline-block; padding: .75rem 2rem; border-radius: .5rem; background: var(--pink); color: white; text-decoration: none; font: 400 1rem/1.5 var(--mono); letter-spacing: .025em }
+    a:hover { background: #bc6583 }
+    :focus-visible { outline: 2px solid #8f526a; outline-offset: 3px }
+    @media (max-width: 63.99rem) { .visitor { width: 10rem } }
+    @media (max-width: 40rem) {
+      main { padding: 3rem 6vw; min-height: 70svh }
+      .visitor { width: 8.5rem }
+      button { font-size: .75rem; line-height: 1rem }
+      button svg { width: .75rem; height: .75rem }
+      p { font-size: 1.125rem }
+      a { font-size: .875rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <form action="/visitor" method="post">
+      <h1>Hi {{if .Name}}<span class="signed-name">{{.Name}}</span>{{else}}<span class="visitor"><input name="name" aria-label="Your name" placeholder="you" autocomplete="given-name" maxlength="100" required><button type="submit">tell me you're here <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7m7-7H3"/></svg></button></span>{{end}}, I'm <strong>Anna Winnick</strong></h1>
+    </form>
+    <p>Site coming soon, but you can still <a href="mailto:annawinnick2+portfolio@gmail.com">Get in touch <span aria-hidden="true">💌</span></a></p>
+  </main>
+</body>
+</html>

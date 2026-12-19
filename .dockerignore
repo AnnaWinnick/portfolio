@@ -1,7 +1,4 @@
-node_modules
-.next
-.git
-.gitignore
-*.md
-.env*
-.DS_Store
+*
+!server.go
+!site/
+!site/**
